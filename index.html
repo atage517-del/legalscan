@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Legalscan - AI Document Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Abstract Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <!-- Header -->
+    <header class="top-nav">
+      <div class="logo">
+        <span class="icon">⚖️</span>
+        <h1>Legalscan</h1>
+      </div>
+      <div class="nav-tagline">AI-Powered Risk Analysis for Legal Documents</div>
+    </header>
+
+    <main class="glass-container">
+      <div class="intro-instructions" style="margin-bottom: 2rem; padding: 1.5rem; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 12px;">
+        <h3 style="color: var(--primary); margin-bottom: 0.75rem; font-size: 1.1rem;">💡 How to use Legalscan</h3>
+        <ol style="margin-left: 1.5rem; color: var(--text-muted); line-height: 1.6; font-size: 0.95rem;">
+          <li><strong>Upload</strong> a document file or paste your text.</li>
+          <li><strong>Select</strong> your preferred analysis settings (Language & Perspective).</li>
+          <li><strong>Click</strong> the ⚡️ Start Analyze button to evaluate risks.</li>
+        </ol>
+      </div>
+
+      <form id="analyze-form">
+        
+        <!-- Input Method Tabs -->
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="upload">File Upload</button>
+          <button type="button" class="tab-btn" data-tab="text">Text Input</button>
+        </div>
+
+        <div class="tab-content active" id="tab-upload">
+          <div class="drop-zone" id="drop-zone">
+            <span class="drop-icon">📁</span>
+            <p>Drag and drop your document here or <span class="browse-link">browse</span></p>
+            <input type="file" id="file-input" accept=".pdf,.doc,.docx,.txt" hidden />
+            <p class="file-info" id="file-info">Supported formats: PDF, DOC, DOCX, TXT</p>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-text">
+          <textarea id="text-input" placeholder="Paste your document text here..."></textarea>
+        </div>
+
+        <div class="form-grid">
+
+          
+          <!-- Output Language -->
+          <div class="form-group full-width">
+            <label>Output Language</label>
+            <div class="radio-grid language-grid">
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="ja" checked>
+                <div class="radio-content"><span>🇯🇵 Japanese</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="en">
+                <div class="radio-content"><span>🇺🇸 English</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="es">
+                <div class="radio-content"><span>🇪🇸 Spanish</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="pt">
+                <div class="radio-content"><span>🇧🇷 Portuguese</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="fr">
+                <div class="radio-content"><span>🇫🇷 French</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="zh">
+                <div class="radio-content"><span>🇨🇳 Chinese</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="ar">
+                <div class="radio-content"><span>🇸🇦 Arabic</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="ru">
+                <div class="radio-content"><span>🇷🇺 Russian</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="de">
+                <div class="radio-content"><span>🇩🇪 German</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="it">
+                <div class="radio-content"><span>🇮🇹 Italian</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="id">
+                <div class="radio-content"><span>🇮🇩 Indonesian</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="vi">
+                <div class="radio-content"><span>🇻🇳 Vietnamese</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="ko">
+                <div class="radio-content"><span>🇰🇷 Korean</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="hi">
+                <div class="radio-content"><span>🇮🇳 Hindi</span></div>
+              </label>
+              <label class="radio-card mini">
+                <input type="radio" name="out-language" value="ur">
+                <div class="radio-content"><span>🇧🇩 Urdu</span></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- User Position -->
+          <div class="form-group full-width">
+            <label>Your Position (Perspective)</label>
+            <div class="radio-group">
+              <label class="radio-card">
+                <input type="radio" name="user-position" value="receiving" checked>
+                <div class="radio-content">
+                  <span class="icon">📥</span>
+                  <span>Receiving Side</span>
+                  <small>You are reviewing a document sent to you.</small>
+                </div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="user-position" value="creating">
+                <div class="radio-content">
+                  <span class="icon">📤</span>
+                  <span>Creating Side</span>
+                  <small>You drafted this and want to check for loopholes.</small>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="analyze-btn" class="primary-btn">
+          <span class="btn-text">⚡️ Start Analyze</span>
+          <div class="spinner"></div>
+        </button>
+
+      </form>
+
+      <!-- Results Section -->
+      <div id="results-section" class="hidden">
+        <div class="result-header">
+          <h2>Analysis Results</h2>
+          <span class="badge" id="risk-badge">Analysis Complete</span>
+        </div>
+        
+        <div class="result-card">
+          <h3>Summary</h3>
+          <p id="result-summary">Processing summary...</p>
+        </div>
+
+        <div class="result-card">
+          <h3>Points of Caution</h3>
+          <ul id="result-points" class="caution-list">
+            <!-- Dynamically populated -->
+          </ul>
+        </div>
+
+        <!-- AdSense Placeholder (Results) -->
+        <div class="ad-placeholder">
+          <span>AdSense Banner (728x90)</span>
+          <small>Targeted Legal / B2B Ads appear here</small>
+        </div>
+        
+        <button type="button" id="reset-btn" class="secondary-btn">New Analysis</button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-left">&copy; 2026 Legalscan</div>
+      <div class="footer-center">Powered by Legalscan</div>
+      <div class="footer-right">
+        <button type="button" class="link-btn" id="open-terms">Terms of Use</button>
+        <span class="separator">|</span>
+        <button type="button" class="link-btn" id="open-privacy">Privacy Policy</button>
+      </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="terms-modal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close-modal" id="close-terms">&times;</span>
+        <h2>Terms of Use</h2>
+        <div class="modal-body">
+          <p>Welcome to Legalscan. By using our service, you agree to the following terms:</p>
+          <h3>1. No Legal Advice</h3>
+          <p><strong>Legalscan is merely a simplified AI-based tool.</strong> It does not provide legal advice. If you require a formal or reliable legal check, you <strong>must consult a qualified lawyer</strong>.</p>
+          <h3>2. Zero Liability</h3>
+          <p><strong>Legalscan bears absolutely no responsibility</strong> for any disputes, damages, or trouble you may encounter by relying on the analysis provided. Use the results at your own risk.</p>
+          <h3>3. Data Privacy</h3>
+          <p>We respect your privacy. <strong>Documents uploaded or text pasted by the user are NOT saved, stored, or logged under any circumstances.</strong> All processing is ephemeral.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="privacy-modal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close-modal" id="close-privacy">&times;</span>
+        <h2>Privacy Policy</h2>
+        <div class="modal-body">
+          <p>Your privacy is critically important to us.</p>
+          <h3>1. No Data Retention</h3>
+          <p><strong>We do not save, store, or log any documents or text you upload to Legalscan.</strong> Once the analysis is complete and returned to you, the data is immediately discarded from our active memory.</p>
+          <h3>2. Limited Scope</h3>
+          <p>This service is intended as a simplified analysis tool. We do not track your usage related to specific document contents.</p>
+          <h3>3. Disclaimer</h3>
+          <p>Please remember that while we do not save your data, you should still exercise caution. In the event of any disputes or issues, Legalscan is not liable for any consequences arising from the use of this tool. For true legal security, consult a legal professional.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="analyzing-modal" class="modal hidden">
+      <div class="modal-content" style="text-align: center; max-width: 400px; padding: 2rem;">
+        <div class="spinner" style="display: inline-block; margin: 0 auto 1.5rem; width: 40px; height: 40px; border-width: 4px; border-top-color: var(--primary);"></div>
+        <h2 style="border-bottom: none; margin-bottom: 0.5rem; color: var(--text-main);">Analyzing Document...</h2>
+        <p style="color: var(--text-muted); line-height: 1.5;">Please wait while reviewing your document.</p>
+        <div class="progress-container">
+          <div class="progress-bar" id="analysis-progress-bar"></div>
+        </div>
+        <span class="progress-text" id="analysis-time-left">Estimating time remaining...</span>
+        
+        <!-- AdSense Placeholder (Modal) -->
+        <div class="ad-placeholder ad-modal">
+          <span>AdSense Square (300x250)</span>
+          <small>High viewability during analysis</small>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
