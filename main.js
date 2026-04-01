@@ -126,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if(progressBar) progressBar.style.width = '0%';
       if(progressText) progressText.textContent = 'Estimating time remaining...';
       analyzingModal.classList.remove('hidden');
+      loadAd('modal-ad-container', 'modal');
       
       progressInterval = setInterval(() => {
         progress += (95 - progress) * 0.1; 
@@ -170,6 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const introInstructions = document.querySelector('.intro-instructions');
       if (introInstructions) introInstructions.classList.add('hidden');
       resultsSection.classList.remove('hidden');
+      loadAd('result-ad-container', 'result');
 
       // Populate data
       document.getElementById('result-summary').textContent = parsedResponse.summary;
@@ -269,3 +271,48 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === privacyModal) closeModal(privacyModal);
   });
 });
+
+// Dynamic AdSense Loader
+// Set IS_ADSENSE_APPROVED to true once you have real Google AdSense IDs
+const IS_ADSENSE_APPROVED = false; 
+const CLIENT_ID = "ca-pub-5053098592567151";
+const SLOT_ID_MODAL = "1111111111"; // TBD
+const SLOT_ID_RESULTS = "2222222222"; // TBD
+
+function loadAd(containerId, type) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  // Clear previous ad contents to avoid AdSense crash on re-render
+  container.innerHTML = '';
+  const isModal = type === 'modal';
+
+  if (!IS_ADSENSE_APPROVED) {
+    // Show visual dev placeholder when AdSense is not yet approved
+    const devPlaceholder = document.createElement('div');
+    devPlaceholder.className = isModal ? 'ad-placeholder ad-modal' : 'ad-placeholder';
+    devPlaceholder.style.margin = isModal ? '1.5rem auto 0' : '2rem auto';
+    devPlaceholder.innerHTML = `
+      <span>AdSense ${isModal ? 'Square (300x250)' : 'Banner (728x90)'}</span>
+      <small>Ad space reserved (Slot: ${isModal ? SLOT_ID_MODAL : SLOT_ID_RESULTS})</small>
+    `;
+    container.appendChild(devPlaceholder);
+    return;
+  }
+
+  // Real AdSense element (only runs when IS_ADSENSE_APPROVED = true)
+  const ins = document.createElement('ins');
+  ins.className = 'adsbygoogle';
+  ins.style.display = 'block';
+  ins.dataset.adClient = CLIENT_ID;
+  ins.dataset.adSlot = isModal ? SLOT_ID_MODAL : SLOT_ID_RESULTS;
+  ins.dataset.adFormat = isModal ? 'auto' : 'horizontal';
+  ins.dataset.fullWidthResponsive = 'true';
+
+  container.appendChild(ins);
+  try {
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  } catch(e) {
+    console.warn("AdSense push error:", e);
+  }
+}

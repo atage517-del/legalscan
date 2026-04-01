@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css" />
+    
+    <!-- Google AdSense Base Script (Keep your Client ID updated here) -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5053098592567151" crossorigin="anonymous"></script>
   </head>
   <body>
     <!-- Abstract Background Elements -->
@@ -175,11 +178,8 @@
           </ul>
         </div>
 
-        <!-- AdSense Placeholder (Results) -->
-        <div class="ad-placeholder">
-          <span>AdSense Banner (728x90)</span>
-          <small>Targeted Legal / B2B Ads appear here</small>
-        </div>
+        <!-- AdSense Dynamic Container (Results) -->
+        <div id="result-ad-container"></div>
         
         <button type="button" id="reset-btn" class="secondary-btn">New Analysis</button>
       </div>
@@ -239,11 +239,8 @@
         </div>
         <span class="progress-text" id="analysis-time-left">Estimating time remaining...</span>
         
-        <!-- AdSense Placeholder (Modal) -->
-        <div class="ad-placeholder ad-modal">
-          <span>AdSense Square (300x250)</span>
-          <small>High viewability during analysis</small>
-        </div>
+        <!-- AdSense Dynamic Container (Modal) -->
+        <div id="modal-ad-container"></div>
       </div>
     </div>
 
