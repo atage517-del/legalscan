@@ -274,10 +274,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Dynamic AdSense Loader
 // Set IS_ADSENSE_APPROVED to true once you have real Google AdSense IDs
-const IS_ADSENSE_APPROVED = false; 
+const IS_ADSENSE_APPROVED = true;
 const CLIENT_ID = "ca-pub-5053098592567151";
-const SLOT_ID_MODAL = "1111111111"; // TBD
-const SLOT_ID_RESULTS = "2222222222"; // TBD
+const SLOT_ID_MODAL = "2888959812";
+const SLOT_ID_RESULTS = "2888959812";
 
 function loadAd(containerId, type) {
   const container = document.getElementById(containerId);
