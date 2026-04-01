@@ -80,6 +80,13 @@ header.top-nav {
   gap: 12px;
 }
 
+.header-logo-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 8px; /* Smooth rounded corners for a professional look */
+}
+
 .logo h1 {
   font-size: 2rem;
   font-weight: 700;
